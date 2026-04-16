@@ -19,3 +19,11 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+NOTE ON DATA:
+
+This repository contains only source code. The ADNI data used to train and
+evaluate the models is NOT included and is NOT covered by this licence. Access
+to ADNI data requires a separate Data Use Agreement. See DATA_ACCESS.md.
