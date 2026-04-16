@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ADNI data — NEVER commit
+*.nii
+*.nii.gz
+*.dcm
+*.npy
+data/
+raw/
+processed/
+slices/
+
+# Model weights (too large for git; host separately)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+pretrained/
+
+# Logs and outputs
+*.log
+logs/
+runs/
+wandb/
+mlruns/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets
+*.env
+*.key
+credentials.json

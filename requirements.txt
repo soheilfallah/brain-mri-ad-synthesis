@@ -1,0 +1,42 @@
+# Core deep learning stack
+torch>=2.0.0
+torchvision>=0.15.0
+
+# MONAI — exact version required (1.5+ changes the CFG API)
+monai==1.4.0
+
+# numpy must be 1.26.4 for MONAI 1.4.0 compatibility
+numpy==1.26.4
+
+# Generative losses
+lpips>=0.1.4
+
+# Medical imaging I/O
+nibabel>=5.0.0
+SimpleITK>=2.3.0
+
+# Stratified splitting for multi-site data
+iterative-stratification>=0.1.7
+
+# Metrics
+scikit-learn>=1.3.0
+scikit-image>=0.22.0
+torchmetrics[image]>=1.2.0
+
+# Data handling
+pandas>=2.0.0
+tqdm>=4.65.0
+
+# Plotting
+matplotlib>=3.7.0
+seaborn>=0.12.0
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.25.0
+
+# NOTE:
+# HD-BET must be installed separately (skull stripping, task 02):
+#   pip install hd-bet
+# ANTs or FSL is required for Task 03 registration (external binaries,
+# not pip-installable). See docs/DATA_ACCESS.md for setup.
