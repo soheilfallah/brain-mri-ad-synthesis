@@ -1,0 +1,62 @@
+name: repo guard
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  adni-data-guard:
+    name: no ADNI data or notebook outputs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Scan working tree
+        run: python scripts/check_no_data.py --all
+
+      - name: Scan full git history for data files
+        run: |
+          echo "Checking every blob ever committed..."
+          BAD=$(git log --all --pretty=format: --name-only --diff-filter=A \
+                | sort -u \
+                | grep -E '\.(nii|nii\.gz|dcm|npy|npz|csv|tsv|xlsx|parquet|pt|pth|ckpt|safetensors|h5|pkl)$' \
+                || true)
+          if [ -n "$BAD" ]; then
+            echo "::error::Data files found in git history:"
+            echo "$BAD"
+            echo "Rewriting the branch is not sufficient - GitHub retains unreferenced"
+            echo "objects and forks. See docs/ADNI_COMPLIANCE.md."
+            exit 1
+          fi
+          echo "History clean."
+
+  links:
+    name: internal links resolve
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check relative markdown links
+        run: |
+          fail=0
+          while IFS= read -r line; do
+            file="${line%%:*}"; target="${line#*:}"
+            dir=$(dirname "$file")
+            path="${target%%#*}"
+            [ -z "$path" ] && continue
+            if [ ! -e "$dir/$path" ]; then
+              echo "::error file=$file::broken link -> $target"; fail=1
+            fi
+          done < <(grep -rhoE '\]\([^)#][^)]*\)' --include='*.md' . \
+                   | sed 's/^](//; s/)$//' \
+                   | grep -vE '^(https?|mailto):' \
+                   | while read -r t; do
+                       grep -rlF "]($t)" --include='*.md' . | while read -r f; do echo "$f:$t"; done
+                     done)
+          exit $fail

@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+title: >-
+  Brain MRI Synthesis for Alzheimer's Disease: a preprocessing-focused
+  conditional latent diffusion pipeline for small cohorts
+message: >-
+  If you use this software or its methodology, please cite it using the
+  metadata below.
+type: software
+authors:
+  - given-names: Soheil
+    family-names: Fallah
+    affiliation: >-
+      Department of Computer and Information Sciences,
+      Northumbria University
+repository-code: 'https://github.com/soheilfallah/brain-mri-ad-synthesis'
+abstract: >-
+  Code for conditional latent-diffusion synthesis of 2-D coronal brain MRI
+  (Alzheimer's disease vs cognitively normal) from a 295-subject ADNI cohort.
+  A VAEGAN compresses 256x256 slices to a 32x32x8 latent; a class-conditional
+  latent diffusion model with classifier-free guidance generates new latents.
+  Evaluation covers KID, FID, FID-infinity, improved precision and recall,
+  train-on-synthetic-test-on-real downstream utility, and nearest-neighbour
+  memorisation analysis with a real-image control. The repository contains no
+  ADNI data, no participant-level derived data, and no trained weights.
+keywords:
+  - latent diffusion
+  - medical image synthesis
+  - Alzheimer's disease
+  - brain MRI
+  - ADNI
+  - generative models
+  - small-data
+license: MIT
+references:
+  - type: thesis
+    title: >-
+      Conditional Synthesis of Brain MRI for Alzheimer's Disease Research
+      Using Latent Diffusion Models: A Preprocessing-Focused Pipeline for
+      Small Cohorts
+    authors:
+      - given-names: Soheil
+        family-names: Fallah
+    thesis-type: MSc dissertation
+    institution:
+      name: Northumbria University
+    year: 2026
+# When the preprint is posted, uncomment and fill in:
+# preferred-citation:
+#   type: article
+#   title: '<paper title>'
+#   authors:
+#     - given-names: Soheil
+#       family-names: Fallah
+#   doi: '<preprints.org DOI>'
+#   year: 2026

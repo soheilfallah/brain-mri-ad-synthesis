@@ -1,4 +1,50 @@
-# Python
+# ─── ADNI data — NEVER commit ──────────────────────────────────────────────
+# Imaging
+*.nii
+*.nii.gz
+*.dcm
+*.dicom
+*.mgz
+*.mgh
+*.img
+*.hdr
+*.nrrd
+*.mha
+*.mhd
+# Arrays and tabular derived data (manifests, splits, per-subject QC metrics
+# and metric dumps are all participant-level ADNI derived data — see
+# docs/ADNI_COMPLIANCE.md)
+*.npy
+*.npz
+*.csv
+*.tsv
+*.xlsx
+*.parquet
+*.pkl
+*.h5
+*.hdf5
+# Common local data directories
+data/
+raw/
+raw_mri/
+processed/
+slices/
+v2_brains/
+v2_mni/
+v2_slices/
+work/
+qa_outputs/
+metrics/
+
+# ─── Model weights (ADNI-derived; too large for git regardless) ────────────
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+checkpoints/
+pretrained/
+
+# ─── Python ───────────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
@@ -10,47 +56,33 @@ venv/
 ENV/
 .env
 
-# Jupyter
+# ─── Jupyter ──────────────────────────────────────────────────────────────
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# ADNI data — NEVER commit
-*.nii
-*.nii.gz
-*.dcm
-*.npy
-data/
-raw/
-processed/
-slices/
-
-# Model weights (too large for git; host separately)
-*.pt
-*.pth
-*.ckpt
-*.safetensors
-checkpoints/
-pretrained/
-
-# Logs and outputs
+# ─── Logs and run outputs ─────────────────────────────────────────────────
 *.log
 logs/
 runs/
 wandb/
 mlruns/
 
-# OS
+# ─── OS / IDE ─────────────────────────────────────────────────────────────
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Secrets
+# ─── Secrets ──────────────────────────────────────────────────────────────
 *.env
 *.key
 credentials.json
+
+# ─── Local staging (files pending manual deletion) ────────────────────────
+_to_delete/
+
+# ─── Explicit exceptions (repo metadata only) ─────────────────────────────
+!.zenodo.json

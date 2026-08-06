@@ -1,3 +1,4 @@
+# Python 3.10+
 # Core deep learning stack
 torch>=2.0.0
 torchvision>=0.15.0
