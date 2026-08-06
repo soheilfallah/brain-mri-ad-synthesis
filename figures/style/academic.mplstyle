@@ -1,0 +1,72 @@
+# Academic / journal figure style — MDPI-first, Nature/IEEE/Elsevier-compatible.
+# Load with:  import matplotlib.pyplot as plt; plt.style.use('path/to/academic.mplstyle')
+# Or via the helper:  from figstyle import apply_style; apply_style()
+
+# ---- Figure geometry ----------------------------------------------------
+figure.dpi:        150          # on-screen preview only
+savefig.dpi:       600          # MDPI minimum for raster export
+figure.figsize:    3.5, 2.6     # single-column default (inches)
+figure.facecolor:  white
+figure.titlesize:  9
+
+# ---- Fonts: 8–9 pt, sans-serif -----------------------------------------
+# Arial/Helvetica are the journal norm; DejaVu Sans is the guaranteed fallback.
+font.family:       sans-serif
+font.sans-serif:   Arial, Helvetica, DejaVu Sans, Liberation Sans
+font.size:         8
+axes.titlesize:    9
+axes.labelsize:    8
+xtick.labelsize:   7.5
+ytick.labelsize:   7.5
+legend.fontsize:   7.5
+
+# ---- Lines & markers: thin, small --------------------------------------
+lines.linewidth:   1.0
+lines.markersize:  3.5
+axes.linewidth:    0.6
+patch.linewidth:   0.6
+grid.linewidth:    0.5
+
+# ---- Axes & spines: top/right off, dark-grey rather than pure black -----
+axes.facecolor:      white
+axes.edgecolor:      "#333333"
+axes.labelcolor:     "#000000"
+text.color:          "#000000"
+axes.spines.top:     False
+axes.spines.right:   False
+axes.axisbelow:      True
+axes.unicode_minus:  True        # true minus sign (U+2212), not hyphen
+
+# ---- Ticks: minimal, outward, thin -------------------------------------
+xtick.direction:   out
+ytick.direction:   out
+xtick.major.width: 0.6
+ytick.major.width: 0.6
+xtick.major.size:  3
+ytick.major.size:  3
+xtick.color:       "#333333"
+ytick.color:       "#333333"
+
+# ---- Grid: off by default (add a faint y-grid per-figure only if it helps)
+axes.grid:   False
+grid.color:  "#cccccc"
+grid.alpha:  0.5
+
+# ---- Legend: frameless, compact ----------------------------------------
+legend.frameon:        False
+legend.handlelength:   1.5
+legend.columnspacing:  1.0
+legend.labelspacing:   0.3
+legend.borderaxespad:  0.4
+
+# ---- Categorical colour cycle: Wong / Okabe-Ito (colourblind-safe) ------
+# blue, vermillion, bluish-green, reddish-purple, orange, sky-blue, yellow, black
+axes.prop_cycle: cycler('color', ['0072B2','D55E00','009E73','CC79A7','E69F00','56B4E9','F0E442','000000'])
+
+# ---- Export: embed TrueType fonts (Type 42), tight bbox -----------------
+savefig.bbox:        tight
+savefig.pad_inches:  0.02
+savefig.facecolor:   white
+savefig.transparent: False
+pdf.fonttype:        42          # embed as TrueType — passes MDPI/preflight (no Type-3)
+ps.fonttype:         42

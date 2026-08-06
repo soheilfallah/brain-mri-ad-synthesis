@@ -1,0 +1,22 @@
+{
+  "title": "Brain MRI Synthesis for Alzheimer's Disease: a preprocessing-focused conditional latent diffusion pipeline for small cohorts",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Fallah, Soheil",
+      "affiliation": "Department of Computer and Information Sciences, Northumbria University"
+    }
+  ],
+  "description": "<p>Code for conditional latent-diffusion synthesis of 2-D coronal brain MRI (Alzheimer's disease vs cognitively normal) from a 295-subject ADNI cohort. A VAEGAN compresses 256&times;256 slices to a 32&times;32&times;8 latent; a class-conditional latent diffusion model with classifier-free guidance generates new latents. Evaluation covers KID, FID, FID-infinity, improved precision and recall, train-on-synthetic-test-on-real downstream utility, and nearest-neighbour memorisation analysis with a real-image control.</p><p><strong>This repository contains code only.</strong> No ADNI imaging data, participant-level derived data, or trained model weights are included, in line with the ADNI Data Use Agreement.</p>",
+  "keywords": [
+    "latent diffusion",
+    "medical image synthesis",
+    "Alzheimer's disease",
+    "brain MRI",
+    "ADNI",
+    "generative models",
+    "classifier-free guidance"
+  ],
+  "access_right": "open"
+}
