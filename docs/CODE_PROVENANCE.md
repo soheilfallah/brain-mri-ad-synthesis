@@ -7,9 +7,13 @@ can check it rather than take it on trust.
 ## Notebooks
 
 Each repository notebook was compared against the executed original by parsing the
-JSON and hashing every cell's source. All eleven match: identical code-cell count and
-identical source-line count, with only outputs, execution counts and Colab metadata
-removed.
+JSON and hashing every cell's source. All eleven match cell for cell, with only
+outputs, execution counts and Colab metadata removed.
+
+Two carry one deliberate edit each. `06_subject_level_split.ipynb` and
+`10_evaluation_synthesis.ipynb` had a real ADNI subject ID appearing in an example
+comment; both were replaced with placeholders (`NNN_S_NNNN`, `ADNI_NNN_S_NNNN_Ixxxxx`).
+No executable code was touched.
 
 | Notebook | Code cells | Source lines |
 |---|---|---|
