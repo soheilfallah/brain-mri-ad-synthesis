@@ -4,6 +4,7 @@ Conditional latent-diffusion synthesis of 2-D coronal brain MRI (AD vs CN) from 
 small ADNI cohort (N = 295), with a full evaluation suite covering distributional
 fidelity, downstream utility, and memorisation.
 
+[![DOI](https://img.shields.io/badge/DOI-10.20944%2Fpreprints202608.0508.v1-orange.svg)](https://doi.org/10.20944/preprints202608.0508.v1)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![MONAI 1.4.0](https://img.shields.io/badge/MONAI-1.4.0-teal.svg)](https://monai.io/)
@@ -211,20 +212,31 @@ Anyone with ADNI access and the same cohort gets the same split.
 
 ## Citation
 
+If you use this code or its methodology, please cite the preprint:
+
+> Fallah, S. and Herzog, N. J. (2026). *Conditional Latent Diffusion for Synthetic
+> Brain MRI in Alzheimer's Disease: A Preprocessing-Focused Pipeline.* Preprints.
+> <https://doi.org/10.20944/preprints202608.0508.v1>
+
 ```bibtex
-@mastersthesis{fallah2026brainmri,
-  author = {Fallah, Soheil},
-  title  = {Conditional Synthesis of Brain MRI for Alzheimer's Disease
-            Research Using Latent Diffusion Models: A Preprocessing-Focused
-            Pipeline for Small Cohorts},
-  school = {Northumbria University},
-  year   = {2026},
-  type   = {MSc dissertation},
-  note   = {Supervisor: Dr Nitsa Herzog}
+@article{fallah2026conditional,
+  author    = {Fallah, Soheil and Herzog, Nitsa J.},
+  title     = {Conditional Latent Diffusion for Synthetic Brain MRI in
+               Alzheimer's Disease: A Preprocessing-Focused Pipeline},
+  journal   = {Preprints},
+  year      = {2026},
+  month     = {8},
+  publisher = {MDPI AG},
+  doi       = {10.20944/preprints202608.0508.v1},
+  url       = {https://doi.org/10.20944/preprints202608.0508.v1},
+  note      = {Preprint, not peer reviewed}
 }
 ```
 
-Machine-readable metadata is in [`CITATION.cff`](CITATION.cff).
+The preprint is the citable record of this work. The underlying MSc dissertation
+(Northumbria University, 2026, supervised by Dr Nitsa Herzog) is listed in
+[`CITATION.cff`](CITATION.cff), which also carries machine-readable metadata for
+GitHub's "Cite this repository" button.
 
 ## ADNI acknowledgement
 

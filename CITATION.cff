@@ -3,8 +3,8 @@ title: >-
   Brain MRI Synthesis for Alzheimer's Disease: a preprocessing-focused
   conditional latent diffusion pipeline for small cohorts
 message: >-
-  If you use this software or its methodology, please cite it using the
-  metadata below.
+  If you use this software or its methodology, please cite the preprint under
+  'preferred-citation'.
 type: software
 authors:
   - given-names: Soheil
@@ -31,6 +31,23 @@ keywords:
   - generative models
   - small-data
 license: MIT
+preferred-citation:
+  type: article
+  title: >-
+    Conditional Latent Diffusion for Synthetic Brain MRI in Alzheimer's
+    Disease: A Preprocessing-Focused Pipeline
+  authors:
+    - given-names: Soheil
+      family-names: Fallah
+    - given-names: Nitsa J.
+      family-names: Herzog
+  doi: 10.20944/preprints202608.0508.v1
+  url: 'https://doi.org/10.20944/preprints202608.0508.v1'
+  publisher:
+    name: MDPI AG
+  notes: Preprint, posted on Preprints.org. Not peer reviewed.
+  year: 2026
+  month: 8
 references:
   - type: thesis
     title: >-
@@ -44,12 +61,3 @@ references:
     institution:
       name: Northumbria University
     year: 2026
-# When the preprint is posted, uncomment and fill in:
-# preferred-citation:
-#   type: article
-#   title: '<paper title>'
-#   authors:
-#     - given-names: Soheil
-#       family-names: Fallah
-#   doi: '<preprints.org DOI>'
-#   year: 2026
