@@ -32,7 +32,7 @@ No executable code was touched.
 `09_ldm_training.ipynb` is the one worth stating explicitly, since the conditional LDM
 is the core contribution: it matches the executed training notebook in **all 37 cells**
 (19 code, 18 markdown) by per-cell hash. Its configuration is independently
-corroborated by the saved checkpoint — `unet_ema_best.pt` holds 39,105,544 parameters,
+corroborated by the saved checkpoint: `unet_ema_best.pt` holds 39,105,544 parameters,
 which is the "39.1 M" quoted in `HYPERPARAMETERS.md`, and the class embedding holds
 exactly 3 × 64 floats, matching the three-token cross-attention conditioning.
 
@@ -47,7 +47,7 @@ identifiers, and make paths overridable by environment variable.
 |---|---|
 | `01a_variant_selection.py` | Cohort selection. Retains the acceptance gates (one row per subject, ≥ 80 % on preprocessing Priority 1 or 2, ≥ 100 subjects per class, all files present). |
 | `01b_consolidate.py` | Copies the selected volumes and writes the manifest. It does **not** delete anything from your source tree; redundant directories are listed at the end of a verified run for you to remove yourself. |
-| `01c_cohort_report.py` | Aggregate cohort report. Counts and percentages only — no per-subject row is written. |
+| `01c_cohort_report.py` | Aggregate cohort report. Counts and percentages only; no per-subject row is written. |
 
 `figures/style/` holds the shared matplotlib house style used to render the metric
 plots at journal quality. `scripts/nbextract.py` prints a notebook's code cells.
@@ -65,20 +65,20 @@ plots at journal quality. `scripts/nbextract.py` prints a notebook's code cells.
 
 Every figure was opened and checked. All six show model-generated images or aggregate
 plots; none contains a real ADNI slice. The last two were laid out separately for
-presentation, so their compositing code is not in this repository — the samples they
+presentation, so their compositing code is not in this repository. The samples they
 show come from notebook 09.
 
 ## What is not reproducible from this repository alone
 
-Stated plainly, because a reader will otherwise assume otherwise:
+Stated plainly, because a reader will otherwise assume the opposite:
 
 - **The data.** ADNI access is yours to obtain; see [`DATA_ACCESS.md`](DATA_ACCESS.md).
 - **The split.** Not shipped as a file, but notebook 06 regenerates the identical
   204/47/44 partition deterministically (`seed = 42`).
-- **Trained weights.** Withheld — see [`ADNI_COMPLIANCE.md`](ADNI_COMPLIANCE.md).
-- **A subject-level ROC.** The headline TSTR/TRTR AUCs are subject-level, but the
-  plotted ROC is slice-level. This is flagged at the figure in
-  [`RESULTS.md`](RESULTS.md).
+- **Trained weights.** Withheld, see [`ADNI_COMPLIANCE.md`](ADNI_COMPLIANCE.md).
+- **A subject-level ROC.** The TSTR/TRTR figures quoted in the paper are
+  subject-level, but the plotted ROC is slice-level. No subject-level ROC was
+  generated.
 - **Cohort composition.** The 295 = 118 + 177 split and the 97.6 % preferred-variant
   figure are asserted in code and reproduced by `01c_cohort_report.py` from your own
   download; the manifest that would evidence them directly is participant-level data
@@ -93,5 +93,5 @@ file types appear. It is fail-closed: an unrecognised extension has to be explic
 permitted, not remembered.
 
 One limit worth knowing: the guard cannot tell a synthetic-only figure from one
-compositing real and synthetic images. That rule is enforced by review — every figure
+compositing real and synthetic images. That rule is enforced by review: every figure
 here was checked by eye.

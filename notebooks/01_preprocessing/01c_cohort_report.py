@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-Task 01c — Cohort report for the consolidated dataset
-=====================================================
+Cohort report for the consolidated dataset.
+
 Summarises the consolidated `raw_mri/` tree produced by `01b_consolidate.py`:
 subject counts per class, size on disk, file formats, and the distribution of
 preprocessing variants and visit codes.
 
 This is the step that produces the aggregate cohort table quoted in
-`docs/HYPERPARAMETERS.md` (295 subjects, 118 AD / 177 CN, 97.6 % on the preferred
-preprocessing variant). Every number it emits is a count or a percentage over the
-whole cohort — no per-subject row is written.
+`docs/HYPERPARAMETERS.md`. Every number it emits is a count or a percentage over
+the whole cohort; no per-subject row is written.
 
 Run environment: WSL2 Ubuntu on Windows (ADNI data on an external drive).
 Edit the PATHS block below, or set ADNI_RAW_MRI_DIR, for your setup.
@@ -18,8 +17,8 @@ Input : raw_mri/{AD,CN}/*.nii[.gz] and raw_mri/manifest_v2.csv
         (both produced by 01b_consolidate.py)
 Output: REPORT_raw_mri_dataset.md
 
-Note: the "Manifest columns" table in the generated report shows the *shape* of each
-field, never a real value — an ADNI subject ID or Image ID is participant-level data.
+The "Manifest columns" table in the generated report shows the shape of each field,
+never a real value: an ADNI subject ID or Image ID is participant-level data.
 `scripts/check_no_data.py` fails the build if a real identifier appears anywhere.
 """
 
@@ -91,10 +90,10 @@ if len(df) != len(ad_files) + len(cn_files):
     )
 
 # ---- Write report -----------------------------------------------------------
-report = f"""# Cohort report — consolidated raw MRI
+report = f"""# Cohort report for the consolidated raw MRI
 
-- **Date**: {datetime.now().strftime('%Y-%m-%d %H:%M')}
-- **Location**: `<RAW_MRI_DIR>`
+- Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}
+- Location: `<RAW_MRI_DIR>`
 
 ## Folder structure
 
@@ -147,19 +146,19 @@ for visit, count in visit_counts.items():
 report += """
 ## Selection criteria applied
 
-Each subject has exactly **one** MRI scan, selected by:
+Each subject contributes exactly one MRI scan, selected by:
 
-1. **Best preprocessing** (priority order):
+1. Best preprocessing, in priority order:
    - GradWarp + B1 Correction + N3 (best)
    - GradWarp + N3
    - GradWarp + B1 Correction
    - GradWarp only
-2. **Earliest visit**: baseline > screening > m06 > m12 > ...
-3. **Original scan preferred**: MPR over MPR-R
+2. Earliest visit: baseline, then screening, then m06, m12, and later.
+3. Original acquisition preferred: MPR over MPR-R.
 
 ## Manifest columns
 
-Examples show the *shape* of each field, not real values — an ADNI subject ID or
+Examples show the shape of each field, not real values: an ADNI subject ID or
 Image ID is participant-level data and is not reproduced here or anywhere else in
 this repository.
 

@@ -1,5 +1,5 @@
 """
-figstyle.py — one import that makes matplotlib figures journal-ready.
+One import that makes matplotlib figures journal-ready.
 
 Drop this file next to your plotting script (or add its folder to sys.path) and:
 
@@ -12,21 +12,19 @@ Drop this file next to your plotting script (or add its folder to sys.path) and:
 
 Design goals (see references/ for the why):
   * colourblind-safe Wong/Okabe-Ito palette
-  * 8–9 pt fonts, thin lines, small markers, top/right spines off
+  * 8 to 9 pt fonts, thin lines, small markers, top/right spines off
   * vector PDF + 600-dpi PNG, TrueType-embedded, true minus signs
   * never distort image panels (square stays square)
 
-No values are ever hardcoded here — this module only styles. Your script must
-READ every plotted number from a data file so the figure stays reproducible.
+No values are hardcoded here; this module only styles. The calling script must
+read every plotted number from a data file so the figure stays reproducible.
 """
 from __future__ import annotations
 import os
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 
-# --------------------------------------------------------------------------
-# Colours — Wong (2011) Nat. Methods 8:441 / Okabe–Ito. Colourblind-safe.
-# --------------------------------------------------------------------------
+# Colours from Wong (2011) Nat. Methods 8:441 / Okabe-Ito. Colourblind-safe.
 WONG = {
     "blue":    "#0072B2",   # primary series
     "vermillion": "#D55E00",  # secondary / contrast series
@@ -49,9 +47,7 @@ SEQ_CMAP  = "viridis"    # or "cividis" (also CVD-safe) for continuous data
 GRAY_CMAP = "gray"       # MRI / greyscale anatomy
 DIVERGING = "RdBu_r"     # signed error / difference maps, centre at 0
 
-# --------------------------------------------------------------------------
 # Standard column widths (inches). Convert cm with cm/2.54.
-# --------------------------------------------------------------------------
 COLS = {
     "single":  3.5,    # ~8.9 cm single-column (MDPI/Nature/IEEE)
     "onehalf": 5.0,    # ~12.7 cm
@@ -139,9 +135,6 @@ def _flatten_on_white(path: str, dpi: int) -> None:
     im.save(path, dpi=(dpi, dpi))
 
 
-# --------------------------------------------------------------------------
-# Small axis helpers
-# --------------------------------------------------------------------------
 def clean_axes(ax) -> None:
     """Belt-and-braces: hide top/right spines even if a style wasn't applied."""
     ax.spines["top"].set_visible(False)
@@ -159,7 +152,7 @@ def panel_label(ax, text: str, x: float = -0.15, y: float = 1.05,
 
 
 def square_image_ax(ax, img, cmap=GRAY_CMAP, vmin=None, vmax=None):
-    """Show an image with true 1:1 pixels — anatomy/structure is never stretched.
+    """Show an image with true 1:1 pixels so anatomy is never stretched.
     Turns axis off (image panels carry no ticks)."""
     im = ax.imshow(img, cmap=cmap, vmin=vmin, vmax=vmax,
                    interpolation="nearest", aspect="equal")
@@ -188,7 +181,7 @@ def add_scale_bar(ax, length_px: float, label: str, loc=(0.06, 0.06),
 
 
 if __name__ == "__main__":
-    # Smoke test with DUMMY data (never ship a figure built from this block).
+    # Smoke test with dummy data (never ship a figure built from this block).
     import tempfile
     import numpy as np
     apply_style()

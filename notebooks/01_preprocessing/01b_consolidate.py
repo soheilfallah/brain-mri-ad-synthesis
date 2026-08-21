@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
 """
-Task 01b — Data consolidation
-=============================
+Data consolidation.
+
 Takes the one-row-per-subject manifest from `01a_variant_selection.py` and:
 
-  1. Copies the 295 selected NIfTI volumes into `<ADNI_ROOT>/raw_mri/{AD,CN}/`
+  1. Copies the selected NIfTI volumes into `<ADNI_ROOT>/raw_mri/{AD,CN}/`
      under a clean, uniform filename;
   2. Writes a reduced manifest describing the copied tree;
   3. Verifies the copy before reporting success.
 
-This moves roughly 100 GB. Budget disk space for both copies — the source tree is
+This moves roughly 100 GB. Budget disk space for both copies; the source tree is
 left untouched.
 
 Run environment: WSL2 Ubuntu on Windows (ADNI data on an external drive).
@@ -43,7 +43,7 @@ MANIFEST_OUT = os.path.join(OUTPUT_DIR, "manifest_v2.csv")
 ERROR_LOG    = os.path.join(OUTPUT_DIR, "copy_errors.csv")
 
 # Directories the original offered to delete after a successful copy. Listed for
-# reference only — this script never deletes anything.
+# reference only; this script never deletes anything.
 RECLAIMABLE_AFTER_VERIFICATION = [
     os.path.join(ADNI_ROOT, "ADCN"),
     os.path.join(ADNI_ROOT, "filtered_visits"),
@@ -72,7 +72,7 @@ print(f"Output: {OUTPUT_DIR}/{{AD,CN}}")
 print(f"Copying {len(df)} NIfTI files (this moves roughly 100 GB)...")
 
 new_paths = []
-errors = []          # (subject_id, message) — written to ERROR_LOG, never printed
+errors = []          # (subject_id, message), written to ERROR_LOG, never printed
 
 for _, row in df.iterrows():
     src     = row["nifti_path"]
@@ -100,7 +100,7 @@ for _, row in df.iterrows():
 print(f"Copied: {len(df) - len(errors)}  |  failed: {len(errors)}")
 if errors:
     pd.DataFrame(errors, columns=["subject_id", "error"]).to_csv(ERROR_LOG, index=False)
-    print(f"  failure detail written to {ERROR_LOG} (contains subject IDs — keep it "
+    print(f"  failure detail written to {ERROR_LOG} (contains subject IDs, keep it "
           "outside any repository)")
 
 
@@ -127,13 +127,13 @@ print(f"AD: {len(ad_files)}/{expected_ad}  |  CN: {len(cn_files)}/{expected_cn}"
 if verified:
     print(f"Verification passed: all {len(ad_files) + len(cn_files)} files copied.")
     print("\nThe source directories below are now redundant. This script does not "
-          "delete them — check the copy yourself, then remove them manually if you "
+          "delete them. Check the copy yourself, then remove them manually if you "
           "want the space back:")
     for folder in RECLAIMABLE_AFTER_VERIFICATION:
         if os.path.exists(folder):
             print(f"  {folder}")
 else:
-    print("Verification FAILED — counts do not match, or copies errored.")
+    print("Verification FAILED: counts do not match, or copies errored.")
     print("  Do not delete anything from the source tree. Fix the errors and re-run;")
     print("  shutil.copy2 will overwrite the partial copies.")
     raise SystemExit(1)

@@ -2,7 +2,7 @@
 
 Complete training and inference configuration for both stages.
 
-## Stage 1 — VAEGAN (M01)
+## Stage 1: VAEGAN (M01)
 
 | Parameter | Value |
 |---|---|
@@ -10,16 +10,16 @@ Complete training and inference configuration for both stages.
 | Input | 256 × 256 × 1, min-max normalised to [0, 1] |
 | Latent shape | 32 × 32 × 8 (spatial compression f = 8) |
 | Latent scale factor | 0.1852 (= 1 / 5.40) |
-| Observed latent range | approximately [−48.7, 34.4] |
+| Observed latent range | approximately [-48.7, 34.4] |
 | Loss weights | L1 = 1.0, LPIPS = 0.5, MS-SSIM = 0.1, KL = 1e-6, adversarial = 0.01 |
 | Optimiser | AdamW, lr = 1e-4, weight_decay = 1e-4 |
-| Phase 1 | epochs 0–39, reconstruction losses only |
-| Phase 2 | epochs 40+, PatchGAN adversarial term added |
+| Phase 1 | epochs 0 to 39, reconstruction losses only |
+| Phase 2 | epochs 40 onward, PatchGAN adversarial term added |
 | Discriminator | PatchGAN, 3 layers, spectral norm + R1 penalty (γ = 10) |
 | Epochs | 100 trained, best at 70 |
 | Hardware | A100-80GB, ~40 GB VRAM, 3.8 h |
 
-## Stage 2 — Conditional LDM (M02)
+## Stage 2: conditional LDM (M02)
 
 | Parameter | Value |
 |---|---|
@@ -76,5 +76,5 @@ Complete training and inference configuration for both stages.
 Two MONAI 1.4.0 API details:
 
 - The parameter is `channels=`, not `num_channels=` (renamed in 1.4.0).
-- `DDIMScheduler(clip_sample=False)` is mandatory — see
-  [`PIPELINE.md`](PIPELINE.md#09--stage-2-conditional-ldm).
+- `DDIMScheduler(clip_sample=False)` is mandatory, see
+  [`PIPELINE.md`](PIPELINE.md#09-stage-2-conditional-ldm).
