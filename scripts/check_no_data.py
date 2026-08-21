@@ -29,7 +29,7 @@ ALLOWED_SUFFIXES = {
 }
 
 # Never permitted, regardless of anything else. Belt and braces alongside the
-# allowlist so the error message can say *why*.
+# allowlist so the error message can say why.
 DATA_SUFFIXES = {
     ".nii", ".gz", ".dcm", ".dicom", ".npy", ".npz", ".mgz", ".mgh", ".img",
     ".hdr", ".nrrd", ".mha", ".mhd", ".csv", ".tsv", ".xlsx", ".parquet",
@@ -94,9 +94,29 @@ FORBIDDEN_NB_METADATA = {
 FORBIDDEN_CELL_METADATA = {"executionInfo", "outputId", "widgets", "signature"}
 IDENTITY_MARKERS = ("displayName", "userId")
 
-# ADNI participant identifiers: PTID is NNN_S_NNNN, Image Data IDs are I######.
-SUBJECT_ID_RE = re.compile(r"\b\d{3}_S_\d{4}\b")
-IMAGE_ID_RE = re.compile(r"\bI\d{6,7}\b")
+# ADNI participant identifiers. PTID is NNN_S_NNNN; Image Data IDs are I followed by
+# five to seven digits.
+#
+# Both patterns use digit lookarounds rather than \b, and the reason matters. \b treats
+# underscore as a word character, so r"\b\d{3}_S_\d{4}\b" matched a bare NNN_S_NNNN but
+# not NNN_S_NNNN_slice00, and the second is exactly the form the identifier takes inside
+# a slice filename. That was the shape most likely to be committed by accident.
+#
+# The examples above are deliberately written as placeholders. This file is scanned by
+# the guard it defines, so a realistic example here would fail the check, which is the
+# correct behaviour.
+#
+# The digit count matters too. ADNI-1 Image Data IDs are five digits and ADNI-1 is the
+# bulk of this cohort, so a six-or-seven-digit pattern misses most of them.
+#
+# Lookarounds preserve the documented property that placeholders stay safe: NNN_S_NNNN
+# has no digits where digits are required, and I<image_id> has none at all.
+SUBJECT_ID_RE = re.compile(r"(?<!\d)\d{3}_S_\d{4}(?!\d)")
+IMAGE_ID_RE = re.compile(r"(?<![A-Za-z0-9])I\d{5,7}(?![0-9])")
+
+# A file full of identifiers should not produce a wall of output, but reporting only the
+# first hit hides how bad the problem is.
+MAX_ID_HITS_REPORTED = 5
 SCAN_TEXT_SUFFIXES = {".py", ".ipynb", ".md", ".txt", ".yml", ".yaml", ".cff",
                       ".json", ".toml", ".cfg"}
 
@@ -119,7 +139,7 @@ def check_notebook_outputs(path: Path, problems: list[str]) -> None:
 
     for key, why in FORBIDDEN_NB_METADATA.items():
         if nb.get("metadata", {}).get(key):
-            problems.append(f"{path}: notebook metadata carries '{key}' — {why}.")
+            problems.append(f"{path}: notebook metadata carries '{key}': {why}.")
 
     for i, cell in enumerate(nb.get("cells", [])):
         if cell.get("outputs"):
@@ -132,20 +152,20 @@ def check_notebook_outputs(path: Path, problems: list[str]) -> None:
             problems.append(f"{path}: cell {i} has a non-null execution_count.")
         if cell.get("attachments"):
             problems.append(
-                f"{path}: cell {i} has attachments — a markdown cell can embed a "
+                f"{path}: cell {i} has attachments. A markdown cell can embed a "
                 "base64 image that survives clearing outputs."
             )
         meta = cell.get("metadata") or {}
         for key in FORBIDDEN_CELL_METADATA & set(meta):
             problems.append(
-                f"{path}: cell {i} metadata carries '{key}' — clear cell metadata; "
+                f"{path}: cell {i} metadata carries '{key}'. Clear cell metadata: "
                 "Colab executionInfo embeds the author's Google account identity."
             )
         blob = json.dumps(meta)
         for marker in IDENTITY_MARKERS:
             if marker in blob:
                 problems.append(
-                    f"{path}: cell {i} metadata contains '{marker}' — author "
+                    f"{path}: cell {i} metadata contains '{marker}'. Author "
                     "identity must not be published."
                 )
 
@@ -163,14 +183,18 @@ def check_identifiers(path: Path, rel: Path, problems: list[str]) -> None:
         return
 
     for label, rx in (("subject ID (NNN_S_NNNN)", SUBJECT_ID_RE),
-                      ("Image Data ID (I######)", IMAGE_ID_RE)):
-        m = rx.search(text)
-        if m:
-            line = text.count("\n", 0, m.start()) + 1
+                      ("Image Data ID (I#####)", IMAGE_ID_RE)):
+        lines = sorted({text.count("\n", 0, m.start()) + 1 for m in rx.finditer(text)})
+        for line in lines[:MAX_ID_HITS_REPORTED]:
             problems.append(
                 f"{rel}:{line}: contains an ADNI {label}. Participant identifiers "
                 "are participant-level derived data (DUA clause 5); replace with a "
                 "placeholder such as NNN_S_NNNN."
+            )
+        if len(lines) > MAX_ID_HITS_REPORTED:
+            problems.append(
+                f"{rel}: and {len(lines) - MAX_ID_HITS_REPORTED} further line(s) carry "
+                f"an ADNI {label}."
             )
 
 
@@ -234,7 +258,7 @@ def main() -> int:
                 check_notebook_outputs(f, problems)
             else:
                 problems.append(
-                    f"{f}: notebook could not be found (looked in {abs_f}) — "
+                    f"{f}: notebook could not be found (looked in {abs_f}), "
                     "refusing to pass it unchecked."
                 )
 
@@ -248,7 +272,7 @@ def main() -> int:
             if d.is_dir():
                 n = sum(1 for p in d.rglob("*") if p.is_file())
                 print(
-                    f"  note: skipped '{name}/' ({n} file(s)) — not scanned, and not "
+                    f"  note: skipped '{name}/' ({n} file(s)): not scanned, and not "
                     "committable while it stays in .gitignore. Delete it before "
                     "publishing so the tree and the scan agree."
                 )

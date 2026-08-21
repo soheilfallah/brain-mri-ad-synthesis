@@ -1,7 +1,7 @@
 # Brain MRI Synthesis for Alzheimer's Disease
 
 Conditional latent-diffusion synthesis of 2-D coronal brain MRI (AD vs CN) from a
-small ADNI cohort (N = 295), with a full evaluation suite covering distributional
+small ADNI cohort (N = 295), with an evaluation suite covering distributional
 fidelity, downstream utility, and memorisation.
 
 [![DOI](https://img.shields.io/badge/DOI-10.20944%2Fpreprints202608.0508.v1-orange.svg)](https://doi.org/10.20944/preprints202608.0508.v1)
@@ -25,25 +25,25 @@ participant image appears anywhere in it.*
 
 ## What this project asks
 
-Diffusion models for medical image synthesis are usually demonstrated on datasets
-one to two orders of magnitude larger than a typical single-site study. This project
-tests what actually governs synthesis quality when the cohort is small: the working
-hypothesis is that **preprocessing discipline, not architectural capacity, is the
-binding constraint at N ≈ 300**.
+Diffusion models for medical image synthesis are usually demonstrated on datasets one
+to two orders of magnitude larger than a typical single-site study. This project tests
+what governs synthesis quality when the cohort is small. The working hypothesis is
+that preprocessing discipline, not architectural capacity, is the binding constraint
+at N of roughly 300.
 
-The pipeline is deliberately conventional — a VAEGAN compressor followed by a
-class-conditional latent diffusion model — so that the variable under study is the
-data pipeline rather than the network.
+The pipeline is deliberately conventional, a VAEGAN compressor followed by a
+class-conditional latent diffusion model, so that the variable under study is the data
+pipeline rather than the network.
 
 ## Pipeline
 
 Two stages, trained sequentially.
 
-**Stage 1 — VAEGAN autoencoder.** Compresses 256 × 256 grayscale slices to a
-32 × 32 × 8 latent (spatial compression f = 8), trained with L1 + LPIPS + MS-SSIM +
-KL + PatchGAN losses.
+Stage 1 is a VAEGAN autoencoder. It compresses 256 × 256 grayscale slices to a
+32 × 32 × 8 latent (spatial compression f = 8), trained with L1, LPIPS, MS-SSIM, KL
+and PatchGAN losses.
 
-**Stage 2 — Conditional latent diffusion.** Generates latents conditioned on
+Stage 2 is a conditional latent diffusion model. It generates latents conditioned on
 diagnostic class (CN = 0, AD = 1, unconditional = 2) via cross-attention with
 classifier-free guidance (w = 2.0), sampled with DDIM in 50 steps.
 
@@ -75,28 +75,15 @@ classifier-free guidance (w = 2.0), sampled with DDIM in 50 steps.
 Full stage-by-stage detail: [`docs/PIPELINE.md`](docs/PIPELINE.md).
 Every hyperparameter: [`docs/HYPERPARAMETERS.md`](docs/HYPERPARAMETERS.md).
 
-## Headline results
+## Results
 
-| Metric | Value | Reading |
-|---|---|---|
-| KID (Inception, overall) | 0.0301 ± 0.0022 | Primary distributional metric |
-| KID (DINOv2, overall) | 10.05 ± 0.43 | Medical-domain feature space |
-| FID (Inception, N = 880) | 48.49 | Biased at this N; reported for comparability |
-| TSTR subject-level AUC | 0.754 | Synthetic-trained classifier |
-| TRTR subject-level AUC | 0.810 | Real-trained ceiling |
-| TSTR / TRTR | 93.1 % | Synthetic retains most of the real-data signal |
-| Severe memorisation (ratio < 0.5) | 0 / 1880 | No instance-level copying detected |
-
-Numbers, caveats, and the honest limitations of each metric:
-[`docs/RESULTS.md`](docs/RESULTS.md). The memorisation figure in particular needs its
-control condition to be read correctly — see that document before quoting it.
-
-<table>
-<tr>
-<td><img src="figures/tstr_roc.png" alt="TSTR vs TRTR ROC curves"></td>
-<td><img src="figures/memorization_histogram.png" alt="Memorisation ratio distribution"></td>
-</tr>
-</table>
+Metric values are not reported in this repository. The manuscript is under revision
+and several of the published numbers have since been corrected or withdrawn, so a
+table here would sooner or later contradict the paper it accompanies. The preprint at
+<https://doi.org/10.20944/preprints202608.0508.v1> is the current public record, and
+the peer-reviewed article supersedes it once it appears. The code that computes every
+metric is in `notebooks/04_evaluation/`, so the numbers can be regenerated from your
+own ADNI download.
 
 ## Repository structure
 
@@ -111,15 +98,14 @@ brain-mri-ad-synthesis/
 │   ├── DATA_ACCESS.md          How to obtain ADNI data and lay it out
 │   ├── PIPELINE.md             Stage-by-stage method detail
 │   ├── HYPERPARAMETERS.md      Complete training configuration
-│   ├── RESULTS.md              Full metrics with caveats
-│   └── CODE_PROVENANCE.md      How the code here maps to the runs that produced the results
+│   └── CODE_PROVENANCE.md      How the code here maps to the runs that were published
 ├── figures/                    Synthetic samples and metric plots only
 │   └── style/                  Shared matplotlib house style for figure regeneration
 ├── scripts/
 │   ├── check_no_data.py        Guard: fails if data or notebook outputs are staged
 │   └── nbextract.py            Print a notebook's code cells (dev utility)
 └── notebooks/
-    ├── 01_preprocessing/       Tasks 01–07 (local / WSL2)
+    ├── 01_preprocessing/       Notebooks 01 to 07 (local, WSL2)
     │   ├── 01a_variant_selection.py         Select one scan per subject by preprocessing priority
     │   ├── 01b_consolidate.py               Copy the 295 selected volumes and build the manifest
     │   ├── 01c_cohort_report.py             Aggregate cohort report over the consolidated tree
@@ -130,18 +116,18 @@ brain-mri-ad-synthesis/
     │   ├── 06_subject_level_split.ipynb     MultilabelStratifiedShuffleSplit (70/15/15)
     │   └── 07_data_qa_visual_checks.ipynb   Pre-training visual checks
     ├── 02_vaegan/
-    │   └── 08_vaegan_training.ipynb         Stage 1 — best epoch 70
+    │   └── 08_vaegan_training.ipynb         Stage 1, best epoch 70
     ├── 03_ldm/
-    │   └── 09_ldm_training.ipynb            Stage 2 — best epoch 95
+    │   └── 09_ldm_training.ipynb            Stage 2, best epoch 95
     └── 04_evaluation/
         ├── 10_evaluation_synthesis.ipynb    KID, FID, P&R, TSTR, memorisation
-        ├── 11a_memorization_control.ipynb   Set-size confound control + FID∞
+        ├── 11a_memorization_control.ipynb   Set-size confound control and FID∞
         └── 11b_augmentation_ablation.ipynb  Augmentation retraining comparison
 ```
 
-Notebooks are numbered in execution order. **Notebook outputs are stripped by
-design** — cell outputs from these notebooks contained real ADNI slices, which cannot
-be redistributed. A pre-commit hook and a CI job enforce this on every commit.
+Notebooks are numbered in execution order. Notebook outputs are stripped by design:
+cell outputs from these notebooks contained real ADNI slices, which cannot be
+redistributed. A pre-commit hook and a CI job enforce this on every commit.
 
 ## Reproducing
 
@@ -160,13 +146,13 @@ pip install hd-bet          # skull stripping (notebook 02)
 
 ANTs or FSL must be installed separately for MNI152 registration (notebook 03).
 
-### 2. Preprocessing (notebooks 01–07, local)
+### 2. Preprocessing (notebooks 01 to 07, local)
 
 Run in order, editing `DATA_ROOT` at the top of each notebook. Expected hardware:
-12 GB GPU, 16 GB RAM. Wall time for 295 subjects is roughly 5–6 hours, dominated by
+12 GB GPU, 16 GB RAM. Wall time for 295 subjects is roughly 5 to 6 hours, dominated by
 HD-BET and registration.
 
-### 3. Training (notebooks 08–09, cloud GPU)
+### 3. Training (notebooks 08 and 09, cloud GPU)
 
 Upload processed slices and the split manifest, then edit the path constants.
 
@@ -175,15 +161,15 @@ Upload processed slices and the split manifest, then edit the path constants.
 | VAEGAN | A100-80GB | ~40 GB | 3.8 h (100 epochs, best at 70) |
 | Conditional LDM | L4 (22.5 GB) | 4.7 GB | 82 min (121 epochs, best at 95) |
 
-Two MONAI 1.4.0 details that cost real debugging time:
+Two MONAI 1.4.0 details are easy to get wrong:
 
 - The parameter is `channels=`, not `num_channels=` (renamed in 1.4.0).
-- `DDIMScheduler(clip_sample=False)` is **mandatory**. The default `clip_sample=True`
-  clips latents to [−1, 1] at every step, which destroys the learned distribution when
-  the VAE latent range is wider — here approximately [−48.7, 34.4]. It silently
-  produces noise and is invisible in the training metrics.
+- `DDIMScheduler(clip_sample=False)` is mandatory. The default `clip_sample=True`
+  clips latents to [-1, 1] at every step, which destroys the learned distribution when
+  the VAE latent range is wider, here approximately [-48.7, 34.4]. It silently produces
+  noise and is invisible in the training metrics.
 
-### 4. Evaluation (notebooks 10–11)
+### 4. Evaluation (notebooks 10 and 11)
 
 Notebook 10 produces KID, FID, precision/recall, TSTR, and per-image memorisation
 metrics. 11a re-runs memorisation with an equal-sized reference set and adds FID∞
@@ -191,7 +177,7 @@ extrapolation. 11b is an augmentation ablation.
 
 ## Reproducing the exact data split
 
-The train/val/test split is **not** shipped as a file — a subject-ID-to-diagnosis
+The train/val/test split is not shipped as a file, because a subject-ID-to-diagnosis
 manifest is participant-level ADNI derived data. It is instead fully reproducible:
 notebook 06 regenerates the identical 204/47/44 split from the cohort using
 `MultilabelStratifiedShuffleSplit` stratified on diagnosis and site with `seed = 42`.
@@ -199,16 +185,17 @@ Anyone with ADNI access and the same cohort gets the same split.
 
 ## Limitations
 
-- **Small cohort (N = 295).** KID 0.030 is reasonable for medical image synthesis but
-  well short of the sub-0.01 range achievable at UK Biobank scale.
+- **Small cohort (N = 295).** Distributional fidelity falls short of what the same
+  architecture reaches on datasets one to two orders of magnitude larger.
 - **2-D slice-wise generation.** No inter-slice consistency guarantee within a
   reconstructed volume. 3-D extension is future work.
 - **No radiologist reader study.** All evaluation is quantitative.
 - **Affine, not non-linear, registration.** Fine inter-subject anatomical variation is
   retained by design, but the model also averages over some residual variation.
 - **Single dataset.** Cross-dataset generalisation (OASIS, AIBL) is not evaluated.
-- **Precision/recall is weak in DINOv2 feature space** (0.11 / 0.03 at k = 3),
-  indicating limited coverage of the real manifold. See [`docs/RESULTS.md`](docs/RESULTS.md).
+- **Limited coverage of the real manifold.** Precision and recall in DINOv2 feature
+  space are low: the model produces plausible slices, but not the full diversity of
+  real anatomy.
 
 ## Citation
 
@@ -264,8 +251,8 @@ All study design, experimental decisions, and analysis are the author's own.
 
 ## Licence
 
-Code is released under the [MIT Licence](LICENSE). The licence covers **this
-repository's code only**. It does not extend to ADNI data, which remains governed by
+Code is released under the [MIT Licence](LICENSE). The licence covers this
+repository's code only. It does not extend to ADNI data, which remains governed by
 the ADNI Data Use Agreement and must be obtained independently.
 
 ## Contact

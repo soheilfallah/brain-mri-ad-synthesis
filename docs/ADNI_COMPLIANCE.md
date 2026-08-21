@@ -23,29 +23,35 @@ Where they conflict with anything here, they win.
 
 ## Clause-by-clause
 
-**Clause 1 — no re-identification.**
+**Clause 1: no re-identification.**
 No code in this repository attempts to link subjects to external identifiers. The
 pipeline consumes de-identified NIfTI files and emits aggregate metrics.
 
-**Clause 3 — no further disclosure of data.**
+**Clause 3: no further disclosure of data.**
 Nothing in this repository discloses ADNI data. `.gitignore` blocks `*.nii`, `*.nii.gz`,
 `*.dcm`, `*.npy`, and `*.csv`; `scripts/check_no_data.py` runs as a pre-commit hook and
 as a CI job and fails the build if any of them, or any executed notebook output, is
 staged. The guard is deliberately fail-closed: a new data extension has to be added to
 an allowlist, not remembered.
 
-**Clause 4 — manuscript review.**
+The same guard scans text files, notebooks and scripts for ADNI participant
+identifiers. It matches subject IDs of the form NNN_S_NNNN even when a suffix follows
+the final digit, which is the form the identifier takes inside a slice filename, and
+Image Data IDs of five to seven digits, because ADNI-1 identifiers are five digits and
+ADNI-1 subjects are the bulk of this cohort.
+
+**Clause 4: manuscript review.**
 Manuscripts using ADNI data must be submitted to the ADNI Data and Publications
 Committee before journal submission. This applies to any paper that cites this
 repository. It is a step in the publication workflow, not something this repository
 can satisfy on its own.
 
-**Clause 5 — derived datasets.**
+**Clause 5: derived datasets.**
 Derived datasets containing participant-level data must be submitted to the ADNI study
 PI, who decides whether they may be distributed. This is why the following are absent
 even though they would be convenient for reproducibility:
 
-- the train/val/test split manifest (subject ID → diagnosis → split)
+- the train/val/test split manifest (subject ID to diagnosis to split)
 - per-subject QC metrics and registration logs
 - the slice manifest
 
@@ -59,11 +65,11 @@ of participant data, and the conservative reading of clause 5 is that releasing 
 publicly is a question for the study PI rather than a unilateral decision. If weights
 are wanted later, ask first.
 
-**Clause 8 and annual reporting.**
+**Clause 8: annual reporting.**
 Data use must be reported annually. Making this repository public does not change that
 obligation.
 
-**Appendix A — AI tools.**
+**Appendix A: AI tools.**
 The DUA flags third-party AI tools as a data-sharing risk. Generative AI assisted with
 code and documentation in this project. No ADNI imaging data, participant-level table,
 or subject identifier was uploaded to or processed by any third-party AI service. This
@@ -74,21 +80,23 @@ inferred.
 
 `figures/` contains model-generated slices. The position taken here is that synthetic
 output is not participant data and is therefore distributable, supported by the
-memorisation analysis: zero of 1880 generated images fall below the severe-similarity
-threshold (nearest-neighbour ratio < 0.5), so no generated image is a near-copy of a
-training image. See [`RESULTS.md`](RESULTS.md) for the full analysis including its
-control condition.
+memorisation analysis: it compares each generated image's distance to its nearest
+training image with its distance to its nearest held-out real image, and no generated
+image falls below the severe-similarity threshold (nearest-neighbour ratio < 0.5) that
+would mark it as a near-copy of a training image. The analysis and its control
+condition are reported in the paper; the code that produces them is in notebooks 10
+and 11a.
 
-Figures that composite real and synthetic images side by side — nearest-neighbour
-panels, real-vs-generated comparisons, augmentation examples — are **excluded**, since
-they contain real ADNI slices regardless of what else is in the frame.
+Figures that composite real and synthetic images side by side (nearest-neighbour
+panels, real-vs-generated comparisons, augmentation examples) are excluded, since they
+contain real ADNI slices regardless of what else is in the frame.
 
 ## Required acknowledgement
 
 Any publication, presentation, or repository derived from this work must carry the
 ADNI acknowledgement. The current required wording is reproduced verbatim in the
 README. Check the ADNI Manuscript Citations PDF for the live version before
-submitting — the wording is revised periodically.
+submitting; the wording is revised periodically.
 
 Papers must additionally carry the by-line marker
 "for the Alzheimer's Disease Neuroimaging Initiative*" with the standard footnote.
@@ -97,7 +105,7 @@ Papers must additionally carry the by-line marker
 
 The DUA requires unauthorised disclosure to be reported within 15 days of becoming
 aware of it. If ADNI data reaches this repository's history, rewriting the branch is
-not sufficient on its own — GitHub retains unreferenced objects and forks, so the
+not sufficient on its own: GitHub retains unreferenced objects and forks, so the
 repository should be made private and the incident reported.
 
 ## Pre-publication checklist

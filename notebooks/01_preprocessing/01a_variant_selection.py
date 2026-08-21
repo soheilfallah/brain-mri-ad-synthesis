@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
-Task 01 — Preprocessing Variant Selection
-=========================================
-Selects one best preprocessing variant per subject from the ADNI master CSV.
+Preprocessing variant selection.
+
+Selects one best preprocessing variant per subject from the ADNI master CSV, writes
+a one-row-per-subject manifest, and writes a markdown report of the selection.
 
 Selection priority:
-  1. GradWarp + B1 Correction + N3  (best; ~97.6% of the cohort)
+  1. GradWarp + B1 Correction + N3  (best)
   2. GradWarp + N3
   3. GradWarp + B1 Correction
   4. GradWarp only
@@ -21,16 +22,14 @@ Output: manifest_v2_unique_subjects.csv  (one row per subject)
         REPORT_01_variant_selection.md
 
 Acceptance gates (project checkpoint CP1). The script does not exit non-zero on
-failure — it records pass/fail in the report so the run is auditable:
+failure; it records pass/fail in the report so the run is auditable:
   * one row per subject (subject_id unique)
-  * >= 80 % of subjects on preprocessing Priority 1 or 2   (achieved: 100 %;
-    Priority 1 alone accounts for 97.6 %, which is the figure quoted in the methods)
-  * >= 100 subjects in each of CN and AD                   (achieved: 177 / 118)
+  * >= 80 % of subjects on preprocessing Priority 1 or 2
+  * >= 100 subjects in each of CN and AD
   * every selected NIfTI present on disk
 
-Note: this script deliberately reports missing files in aggregate only. An ADNI NIfTI
-path embeds the subject identifier, so printing example paths would disclose
-participant-level data.
+Missing files are reported in aggregate only. An ADNI NIfTI path embeds the subject
+identifier, so printing example paths would disclose participant-level data.
 """
 
 import os
@@ -120,7 +119,7 @@ print(f"Files present: {n_exist}/{len(df_selected)}  (missing: {n_missing})")
 
 if n_missing:
     # Aggregate only. The original printed the first five missing paths, which
-    # would disclose subject identifiers — see the module docstring.
+    # would disclose subject identifiers (see the module docstring).
     missing_by_label = (
         df_selected.loc[~df_selected["file_exists"], "Group"]
         .value_counts()
@@ -163,11 +162,11 @@ cn_count  = int(class_counts.get("CN", 0))
 ad_count  = int(class_counts.get("AD", 0))
 visit_top10 = manifest["visit"].value_counts().head(10)
 
-report = f"""# REPORT 01 — Preprocessing Variant Selection
+report = f"""# Preprocessing variant selection
 
-- **Date**: {datetime.now().strftime('%Y-%m-%d %H:%M')}
-- **Input**: `{CSV_INPUT}`
-- **Output**: `{MANIFEST_OUT}`
+- Date: {datetime.now().strftime('%Y-%m-%d %H:%M')}
+- Input: `{CSV_INPUT}`
+- Output: `{MANIFEST_OUT}`
 
 ## Summary
 
@@ -193,7 +192,7 @@ for p in sorted(priority_counts.index):
     report += f"| {p} | {label} | {count} | {pct:.1f}% |\n"
 
 gate_priority = "PASS (target >= 80%)" if pct_p1_p2 >= 80 else "BELOW 80% TARGET"
-report += f"\n**Priority 1+2 combined**: {pct_p1_p2:.1f}% — {gate_priority}\n\n"
+report += f"\nPriority 1+2 combined: {pct_p1_p2:.1f}%, {gate_priority}\n\n"
 report += "## Visit distribution (top 10)\n\n| Visit | Count |\n|-------|-------|\n"
 for visit, count in visit_top10.items():
     report += f"| {visit} | {count} |\n"
@@ -223,4 +222,4 @@ gates_passed = (
     and ad_count >= 100
     and n_missing == 0
 )
-print(f"CP1 acceptance gates: {'all passed' if gates_passed else 'NOT all passed — see report'}")
+print(f"CP1 acceptance gates: {'all passed' if gates_passed else 'not all passed, see report'}")

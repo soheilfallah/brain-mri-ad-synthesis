@@ -3,7 +3,7 @@
 ## ADNI data is not included in this repository
 
 All experiments use data from the Alzheimer's Disease Neuroimaging Initiative (ADNI).
-Under the ADNI Data Use Agreement this data cannot be redistributed — not the raw
+Under the ADNI Data Use Agreement this data cannot be redistributed: not the raw
 scans, not the skull-stripped volumes, not the registered volumes, not the extracted
 2-D slices, not the manifests, not in any form.
 
@@ -18,8 +18,8 @@ end to end requires independent ADNI access. See
 3. Once approved, download scans via the IDA (Image & Data Archive) interface
 4. Agree to and comply with the ADNI Data Use Agreement
 
-Access is granted for non-commercial research purposes only. Approval takes time —
-plan for it rather than around it.
+Access is granted for non-commercial research purposes only. Approval takes time, so
+allow for it in the project schedule.
 
 ## Cohort used in this study
 
@@ -32,7 +32,7 @@ plan for it rather than around it.
 | Preferred preprocessing variant | MPR; GradWarp; B1 Correction; N3 |
 | Visits | Baseline or earliest available |
 
-Subject IDs are not listed here — a subject-ID-to-diagnosis table is participant-level
+Subject IDs are not listed here: a subject-ID-to-diagnosis table is participant-level
 ADNI derived data. The scan selection logic that reproduces this cohort from an ADNI
 download is in `notebooks/01_preprocessing/01a_variant_selection.py`.
 
@@ -77,10 +77,10 @@ Northumbria University.
 
 Two dependencies are not pip-installable from `requirements.txt`:
 
-- **HD-BET** — skull stripping, notebook 02.
-  <https://github.com/MIC-DKFZ/HD-BET> — `pip install hd-bet`
-- **ANTs** or **FSL** — MNI152 registration, notebook 03. Native binaries.
-  <https://github.com/ANTsX/ANTs> · <https://fsl.fmrib.ox.ac.uk>
+- HD-BET, skull stripping (notebook 02). <https://github.com/MIC-DKFZ/HD-BET>,
+  installed with `pip install hd-bet`.
+- ANTs or FSL, MNI152 registration (notebook 03). Native binaries, installed from
+  <https://github.com/ANTsX/ANTs> or <https://fsl.fmrib.ox.ac.uk>.
 
 The 1 mm MNI152 template is bundled with both FSL and ANTs, and is also available from
 the McConnell Brain Imaging Centre:
