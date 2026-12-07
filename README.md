@@ -4,7 +4,8 @@ Conditional latent-diffusion synthesis of 2-D coronal brain MRI (AD vs CN) from 
 small ADNI cohort (N = 295), with an evaluation suite covering distributional
 fidelity, downstream utility, and memorisation.
 
-[![DOI](https://img.shields.io/badge/DOI-10.20944%2Fpreprints202608.0508.v1-orange.svg)](https://doi.org/10.20944/preprints202608.0508.v1)
+[![Paper](https://img.shields.io/badge/J.%20Imaging-12(9)%20426-blue.svg)](https://doi.org/10.3390/jimaging12090426)
+[![DOI](https://img.shields.io/badge/DOI-10.3390%2Fjimaging12090426-blue.svg)](https://doi.org/10.3390/jimaging12090426)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![MONAI 1.4.0](https://img.shields.io/badge/MONAI-1.4.0-teal.svg)](https://monai.io/)
@@ -77,13 +78,11 @@ Every hyperparameter: [`docs/HYPERPARAMETERS.md`](docs/HYPERPARAMETERS.md).
 
 ## Results
 
-Metric values are not reported in this repository. The manuscript is under revision
-and several of the published numbers have since been corrected or withdrawn, so a
-table here would sooner or later contradict the paper it accompanies. The preprint at
-<https://doi.org/10.20944/preprints202608.0508.v1> is the current public record, and
-the peer-reviewed article supersedes it once it appears. The code that computes every
-metric is in `notebooks/04_evaluation/`, so the numbers can be regenerated from your
-own ADNI download.
+The results are reported in the peer-reviewed article, published in the *Journal of
+Imaging* (2026, 12(9), 426): <https://doi.org/10.3390/jimaging12090426>. The article
+is the record of every reported number. The code that computes every metric is in
+`notebooks/04_evaluation/`, so the numbers can be regenerated from your own ADNI
+download.
 
 ## Repository structure
 
@@ -199,28 +198,29 @@ Anyone with ADNI access and the same cohort gets the same split.
 
 ## Citation
 
-If you use this code or its methodology, please cite the preprint:
+If you use this code or its methodology, please cite the article:
 
-> Fallah, S. and Herzog, N. J. (2026). *Conditional Latent Diffusion for Synthetic
-> Brain MRI in Alzheimer's Disease: A Preprocessing-Focused Pipeline.* Preprints.
-> <https://doi.org/10.20944/preprints202608.0508.v1>
+> Fallah, S. and Herzog, N. J. (2026). Conditional Latent Diffusion for Synthetic
+> Brain MRI in Alzheimer's Disease: A Preprocessing-Focused Pipeline. *Journal of
+> Imaging*, 12(9), 426. <https://doi.org/10.3390/jimaging12090426>
 
 ```bibtex
 @article{fallah2026conditional,
   author    = {Fallah, Soheil and Herzog, Nitsa J.},
   title     = {Conditional Latent Diffusion for Synthetic Brain MRI in
                Alzheimer's Disease: A Preprocessing-Focused Pipeline},
-  journal   = {Preprints},
+  journal   = {Journal of Imaging},
   year      = {2026},
-  month     = {8},
-  publisher = {MDPI AG},
-  doi       = {10.20944/preprints202608.0508.v1},
-  url       = {https://doi.org/10.20944/preprints202608.0508.v1},
-  note      = {Preprint, not peer reviewed}
+  volume    = {12},
+  number    = {9},
+  pages     = {426},
+  publisher = {MDPI},
+  doi       = {10.3390/jimaging12090426},
+  url       = {https://doi.org/10.3390/jimaging12090426}
 }
 ```
 
-The preprint is the citable record of this work. The underlying MSc dissertation
+The article is the citable record of this work. The underlying MSc dissertation
 (Northumbria University, 2026, supervised by Dr Nitsa Herzog) is listed in
 [`CITATION.cff`](CITATION.cff), which also carries machine-readable metadata for
 GitHub's "Cite this repository" button.
