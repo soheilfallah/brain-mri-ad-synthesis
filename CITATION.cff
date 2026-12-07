@@ -3,7 +3,7 @@ title: >-
   Brain MRI Synthesis for Alzheimer's Disease: a preprocessing-focused
   conditional latent diffusion pipeline for small cohorts
 message: >-
-  If you use this software or its methodology, please cite the preprint under
+  If you use this software or its methodology, please cite the article under
   'preferred-citation'.
 type: software
 authors:
@@ -41,13 +41,16 @@ preferred-citation:
       family-names: Fallah
     - given-names: Nitsa J.
       family-names: Herzog
-  doi: 10.20944/preprints202608.0508.v1
-  url: 'https://doi.org/10.20944/preprints202608.0508.v1'
+  journal: Journal of Imaging
+  volume: 12
+  issue: 9
+  start: 426
+  doi: 10.3390/jimaging12090426
+  url: 'https://doi.org/10.3390/jimaging12090426'
   publisher:
-    name: MDPI AG
-  notes: Preprint, posted on Preprints.org. Not peer reviewed.
+    name: MDPI
   year: 2026
-  month: 8
+  month: 9
 references:
   - type: thesis
     title: >-
