@@ -257,4 +257,4 @@ the ADNI Data Use Agreement and must be obtained independently.
 
 ## Contact
 
-Open an issue on this repository.
+Soheil Fallah, [soheilfallah.com](https://soheilfallah.com). For questions about the code, open an issue on this repository.
